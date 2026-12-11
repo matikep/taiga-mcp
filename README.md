@@ -1,6 +1,6 @@
 # taiga-mcp
 
-**English** | [Español](README.es.md)
+🇬🇧 **English** | [🇪🇸 Español](README.es.md)
 
 An [MCP](https://modelcontextprotocol.io) server for [Taiga](https://taiga.io). It lets Claude (or any other MCP client) read and manage projects and user stories on Taiga cloud or a self-hosted instance.
 
