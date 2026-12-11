@@ -1,45 +1,47 @@
 # taiga-mcp
 
-Servidor [MCP](https://modelcontextprotocol.io) para [Taiga](https://taiga.io). Con él, Claude (u otro cliente MCP) puede consultar y gestionar los proyectos y las historias de usuario de un Taiga en la nube o propio.
+**English** | [Español](README.es.md)
 
-## Herramientas
+An [MCP](https://modelcontextprotocol.io) server for [Taiga](https://taiga.io). It lets Claude (or any other MCP client) read and manage projects and user stories on Taiga cloud or a self-hosted instance.
 
-| Herramienta | Qué hace |
+## Tools
+
+| Tool | What it does |
 |---|---|
-| `list_projects` | Proyectos donde eres miembro |
-| `project_info` | Estados del kanban e integrantes (user id, nombre, email) |
-| `list_userstories` | Historias de un proyecto, con filtros por estado, asignado o tags |
-| `get_userstory` | Detalle de una historia por su número `#ref` |
-| `create_userstory` | Crea una historia (asunto, descripción, estado, asignado, tags) |
-| `update_userstory` | Cambia estado, asignado, asunto, descripción, tags o fecha; agrega comentarios |
-| `taiga_get` | Lectura libre (solo GET) del resto de la API: tasks, issues, épicas… |
+| `list_projects` | Projects you are a member of |
+| `project_info` | Kanban statuses and members (user id, name, email) |
+| `list_userstories` | A project's user stories, filterable by status, assignee or tags |
+| `get_userstory` | Details of a story by its `#ref` number |
+| `create_userstory` | Creates a story (subject, description, status, assignee, tags) |
+| `update_userstory` | Changes status, assignee, subject, description, tags or due date; adds comments |
+| `taiga_get` | Read-only (GET) access to the rest of the API: tasks, issues, epics… |
 
-## Requisitos
+## Requirements
 
-[uv](https://docs.astral.sh/uv/) (`brew install uv`, o ver su web). uv instala Python y las dependencias por su cuenta.
+[uv](https://docs.astral.sh/uv/) (`brew install uv`, or see its website). uv installs Python and the dependencies on its own.
 
-## Configuración
+## Configuration
 
-| Variable | Obligatoria | Descripción |
+| Variable | Required | Description |
 |---|---|---|
-| `TAIGA_URL` | sí | URL de tu Taiga. En la nube: `https://api.taiga.io`. Si no termina en `/api/v1`, se agrega. |
-| `TAIGA_USER` + `TAIGA_PASS` | una de las dos | Usuario (o email) y contraseña de Taiga |
-| `TAIGA_TOKEN` | una de las dos | Token de autenticación, para cuentas que entran con GitHub u otro proveedor y no tienen contraseña |
-| `TAIGA_INSECURE` | no | `1` para no verificar el certificado TLS (servidores con certificado autofirmado). Úsalo solo en tu red de confianza. |
+| `TAIGA_URL` | yes | Your Taiga URL. For Taiga cloud: `https://api.taiga.io`. `/api/v1` is appended if missing. |
+| `TAIGA_USER` + `TAIGA_PASS` | one of the two | Taiga username (or email) and password |
+| `TAIGA_TOKEN` | one of the two | Auth token, for accounts that sign in with GitHub or another provider and have no password |
+| `TAIGA_INSECURE` | no | `1` to skip TLS certificate verification (servers with self-signed certificates). Use only on a network you trust. |
 
-## Instalación en Claude Code
+## Install in Claude Code
 
 ```bash
 claude mcp add taiga --scope user \
   -e TAIGA_URL=https://taiga.example.org \
-  -e TAIGA_USER=tu_usuario \
-  -e TAIGA_PASS=tu_clave \
+  -e TAIGA_USER=your_user \
+  -e TAIGA_PASS=your_password \
   -- uvx --from git+https://github.com/matikep/taiga-mcp taiga-mcp
 ```
 
-## Instalación en Claude Desktop
+## Install in Claude Desktop
 
-En `claude_desktop_config.json`:
+In `claude_desktop_config.json`:
 
 ```json
 {
@@ -49,29 +51,29 @@ En `claude_desktop_config.json`:
       "args": ["--from", "git+https://github.com/matikep/taiga-mcp", "taiga-mcp"],
       "env": {
         "TAIGA_URL": "https://taiga.example.org",
-        "TAIGA_USER": "tu_usuario",
-        "TAIGA_PASS": "tu_clave"
+        "TAIGA_USER": "your_user",
+        "TAIGA_PASS": "your_password"
       }
     }
   }
 }
 ```
 
-> Las credenciales quedan en texto plano en la configuración del cliente. Si puedes, usa una cuenta con los permisos justos.
+> Credentials are stored in plain text in the client's configuration. If you can, use an account with only the permissions it needs.
 
-## Ejemplos de uso
+## Example prompts
 
-- "Lista las tarjetas de *mi-proyecto* asignadas a Ana"
-- "Crea una historia 'Revisar extintores' con el tag Inspección y asígnala a Pedro"
-- "Mueve la #12 a En curso y comenta que ya se pidió el material"
+- "List the cards in *my-project* assigned to Ana"
+- "Create a story 'Check fire extinguishers' tagged Inspection and assign it to Pedro"
+- "Move #12 to In progress and comment that the materials were ordered"
 
-## Desarrollo
+## Development
 
 ```bash
-uv run --with pytest pytest     # pruebas sin red
-uv run taiga-mcp                # arranca el servidor por stdio
+uv run --with pytest pytest     # offline tests
+uv run taiga-mcp                # start the server over stdio
 ```
 
-## Licencia
+## License
 
 MIT
