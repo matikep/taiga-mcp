@@ -1,0 +1,18 @@
+[project]
+name = "taiga-mcp"
+version = "0.1.0"
+description = "Servidor MCP para Taiga: proyectos e historias de usuario desde Claude y otros clientes MCP"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["mcp>=1.2,<2"]
+
+[project.scripts]
+taiga-mcp = "taiga_mcp:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["taiga_mcp"]
